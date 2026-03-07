@@ -3,6 +3,8 @@ package com.example.kotlin_app.util
 import android.content.Context
 import android.net.Uri
 import com.example.kotlin_app.model.Student
+import com.itextpdf.io.font.constants.StandardFonts
+import com.itextpdf.kernel.font.PdfFontFactory
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfWriter
 import com.itextpdf.layout.Document
@@ -18,20 +20,26 @@ object PdfHelper {
             val pdf = PdfDocument(writer)
             val document = Document(pdf)
 
-            document.add(Paragraph("Smart Grade Calculator - Final Report").setBold().setFontSize(18f))
+            // Create a bold font for the header
+            val boldFont = PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD)
+
+            document.add(Paragraph("Smart Grade Calculator - Final Report")
+                .setFont(boldFont)
+                .setFontSize(18f))
+            
             document.add(Paragraph("Generated on: ${java.util.Date()}"))
             document.add(Paragraph("\n"))
 
             val table = Table(UnitValue.createPointArray(floatArrayOf(100f, 80f, 50f, 50f, 50f, 60f, 50f)))
             table.width = UnitValue.createPercentValue(100f)
 
-            table.addHeaderCell("Name")
-            table.addHeaderCell("Matricule")
-            table.addHeaderCell("CA")
-            table.addHeaderCell("Attendance")
-            table.addHeaderCell("Final")
-            table.addHeaderCell("Total")
-            table.addHeaderCell("Grade")
+            table.addHeaderCell(Paragraph("Name").setFont(boldFont))
+            table.addHeaderCell(Paragraph("Matricule").setFont(boldFont))
+            table.addHeaderCell(Paragraph("CA").setFont(boldFont))
+            table.addHeaderCell(Paragraph("Attendance").setFont(boldFont))
+            table.addHeaderCell(Paragraph("Final").setFont(boldFont))
+            table.addHeaderCell(Paragraph("Total").setFont(boldFont))
+            table.addHeaderCell(Paragraph("Grade").setFont(boldFont))
 
             for (student in students) {
                 table.addCell(student.name)
